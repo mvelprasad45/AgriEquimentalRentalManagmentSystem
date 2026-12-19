@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  color: #2b2b2b;
+  background: #b96f5f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+button, input, select, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+.chart-caption { color:#b0a49e; font-size:9px; }
+.subtle-line { display:block; margin-top:3px; color:#a59b95; font-size:8px; font-weight:400; }
+.form-panel { max-width:790px; padding:24px; }
+.profile-summary { display:flex; align-items:center; gap:13px; margin-bottom:22px; padding-bottom:18px; border-bottom:1px solid #f0e9e5; }
+.profile-large-avatar { display:grid; width:48px; height:48px; place-items:center; color:#cc6549; background:#ffebe3; border-radius:15px; }
+.profile-summary h3 { margin:0; color:#393431; font-size:14px; }
+.profile-summary p { margin:5px 0 0; color:#9c928c; font-size:10px; }
+.form-full { grid-column:1/-1; }
+.form-panel .form-actions { grid-column:1/-1; }
+.land-summary { display:flex; align-items:center; gap:13px; margin-bottom:15px; }
+.land-summary .summary-tile { min-width:155px; padding:13px 15px; }
+.land-summary .summary-tile strong { margin-top:5px; font-size:18px; }
+.land-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.land-card { padding:17px; background:#fff; border:1px solid #f0e7e2; border-radius:15px; }
+.land-card-top { display:flex; align-items:center; justify-content:space-between; }
+.land-icon { display:grid; width:36px; height:36px; place-items:center; color:#5f966a; background:#e9f4e9; border-radius:12px; font-size:17px; }
+.land-card .icon-button { width:29px; height:29px; color:#8a817c; }
+.land-card .delete-icon:hover { color:#c6564b; background:#fff0ed; }
+.land-card h3 { margin:13px 0 4px; color:#393431; font-size:12px; }
+.land-area { color:#37312e; font-size:22px; font-weight:700; letter-spacing:-.7px; }
+.land-area small { color:#9f958f; font-size:10px; font-weight:500; letter-spacing:0; }
+.land-crop { display:inline-block; margin-top:8px; padding:5px 8px; color:#568464; background:#edf6ed; border-radius:20px; font-size:9px; }
+.land-card p { margin:11px 0 0; color:#968c86; font-size:9px; }
+.muted-note { margin:0; color:#968c86; font-size:9px; }
+.empty-panel { padding:32px; color:#9d938e; text-align:center; }
+.equipment-search { display:flex; align-items:center; width:100%; max-width:340px; position:relative; }
+.equipment-search svg { position:absolute; left:12px; z-index:1; color:#a89d96; }
+.equipment-search .input { padding-left:37px; }
+.sprout-emoji { font-size:42px; }
+.selected-land-note { display:flex; align-items:center; gap:8px; padding:11px 12px; color:#608166; background:#eff7ef; border:1px solid #deedde; border-radius:10px; font-size:10px; }
+.booking-form-panel { max-width:830px; }
+.confirmation-details { margin:20px 0; text-align:left; }
+.confirmation-link { margin-top:15px; }
+.tab-count { margin-left:3px; padding:2px 6px; color:#8a817c; background:#f4efec; border-radius:10px; font-size:8px; }
+.message-notice { justify-content:space-between; margin-bottom:13px; }
+.booking-modal-title { display:flex; align-items:center; justify-content:space-between; margin-bottom:15px; }
+.booking-modal-title h3 { margin:0; color:#393431; font-size:14px; }
+.booking-modal-title p { margin:4px 0 0; color:#a19791; font-size:9px; }
+.detail-grid small { display:flex; align-items:center; gap:4px; }
+.timeline-title { margin:20px 0 0; color:#554c47; font-size:11px; }
+.tool-heading { display:flex; align-items:center; gap:10px; }
+.tool-icon { display:grid; width:36px; height:36px; place-items:center; color:#cf6d51; background:#fff0e9; border-radius:11px; }
+.tool-warnings { display:flex; align-items:center; gap:6px; line-height:1.45; }
+.tool-safe { color:#668565; background:#f0f7ed; }
+.bill-breakdown small { display:flex; align-items:center; gap:4px; }
+.bill-bottom > div:first-child > small { color:#a39993; font-size:9px; }
+.payment-total { display:flex; align-items:center; justify-content:space-between; padding:13px; color:#706660; background:#fcf7f4; border-radius:10px; font-size:10px; }
+.payment-total strong { color:#393431; font-size:17px; }
+.payment-warning { margin:0 0 12px; }
+.history-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:13px; }
+.history-toolbar h3 { margin:0; color:#3e3936; font-size:12px; }
+.status-filter { display:flex; align-items:center; gap:8px; color:#8b817b; font-size:9px; }
+.status-filter .select { min-width:115px; min-height:32px; padding:6px 9px; font-size:10px; }
+.payment-id { display:inline-flex; align-items:center; gap:6px; }
+.payment-id svg { color:#ce775e; }
+.receipt-button { display:grid; width:28px; height:28px; place-items:center; color:#e8613c; background:#fff3ee; border:0; border-radius:8px; cursor:pointer; }
+.receipt-button:hover { background:#ffe5da; }
+.amount-green { color:#568362 !important; }
+@media (max-width:760px) {
+  .land-grid { grid-template-columns:1fr; }
+  .land-summary { align-items:stretch; flex-direction:column; }
+  .land-summary .summary-tile { width:100%; }
+  .form-panel { padding:17px; }
+  .history-toolbar { align-items:flex-start; flex-direction:column; }
+  .status-filter { width:100%; justify-content:space-between; }
+  .status-filter .select { width:auto; }
+  .bill-bottom { align-items:flex-start; flex-direction:column; gap:10px; }
+  .bill-bottom .button-row { width:100%; flex-wrap:wrap; }
+  .bill-bottom .button { flex:1; }
+}
