@@ -1,0 +1,1 @@
+-- Database schema for Agri Equipment Rental Management System
