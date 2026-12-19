@@ -1,0 +1,3 @@
+/* The operator dashboard owns its theme and responsive layout. */
+html { min-width: 320px; }
+body { margin: 0; }

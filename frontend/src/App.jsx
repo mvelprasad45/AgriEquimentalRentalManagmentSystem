@@ -1,11 +1,6 @@
-import React from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import OperatorDashboard from './pages/Operator/OperatorDashBoard';
 
-function App() {
-  return (
-    <div>
-      <h1>Agri Equipment Rental Management System</h1>
-    </div>
-  );
+export default function App() {
+  return <Routes><Route path="/operator/*" element={<OperatorDashboard />} /><Route path="*" element={<Navigate to="/operator" replace />} /></Routes>;
 }
-
-export default App;

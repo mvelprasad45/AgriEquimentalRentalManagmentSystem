@@ -1,0 +1,1 @@
+export default function StatCard({label,value,unit,icon:Icon,tone='coral',note}){return <article className="stat-card"><div className={`stat-icon ${tone}`}><Icon size={19}/></div><div className="stat-label">{label}</div><div className="stat-value">{value}<small>{unit}</small></div>{note&&<div className="stat-note">{note}</div>}</article>}

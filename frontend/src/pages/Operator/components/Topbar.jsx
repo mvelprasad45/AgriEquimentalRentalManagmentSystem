@@ -1,0 +1,2 @@
+import { Bell, Menu } from 'lucide-react';
+export default function Topbar({title,onMenu}){return <header className="topbar"><button className="menu-button" onClick={onMenu}><Menu/></button><div><div className="eyebrow">OPERATOR WORKSPACE</div><h1>{title}</h1></div><div className="topbar-right"><button className="icon-button" aria-label="Notifications"><Bell size={19}/><i/></button><div className="top-profile"><div className="avatar">K</div><div><b>Kumar</b><small>Operator</small></div></div></div></header>}
