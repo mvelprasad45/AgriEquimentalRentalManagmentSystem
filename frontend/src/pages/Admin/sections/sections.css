@@ -1,0 +1,414 @@
+/* Shared Section Layout & Widget Styles */
+
+.section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toolbar-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box svg {
+  position: absolute;
+  left: 11px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-box input {
+  padding: 8px 12px 8px 34px;
+  border-radius: 12px;
+  border: 1px solid rgba(185, 111, 95, 0.2);
+  background: #ffffff;
+  outline: none;
+  min-width: 220px;
+}
+
+.search-box input:focus {
+  border-color: var(--accent);
+}
+
+/* Overview Grids */
+.stats-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stats-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.overview-row-2 {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr;
+  gap: 18px;
+}
+
+.overview-row-3 {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 18px;
+}
+
+/* Income Chart Header */
+.income-kpi-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.income-big-val {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.income-delta-note {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--success-text);
+  background: var(--success-bg);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Top Machines List */
+.machine-rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.machine-rank-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(185, 111, 95, 0.08);
+}
+
+.machine-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.machine-rank-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.machine-rank-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.machine-rank-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin: 3px 0 6px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: #f3e4de;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-light), var(--accent));
+}
+
+/* Payment Donut */
+.donut-wrap {
+  position: relative;
+  height: 195px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-center {
+  position: absolute;
+  text-align: center;
+  pointer-events: none;
+}
+
+.donut-center-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.donut-center-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.donut-legend {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* Operators On Duty List */
+.operator-duty-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.operator-duty-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(185, 111, 95, 0.08);
+}
+
+.op-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.op-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.op-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.op-job {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.op-metrics {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.op-hours {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.op-rating {
+  font-size: 11.5px;
+  color: #d97706;
+  font-weight: 600;
+}
+
+/* Action button groups inside tables */
+.action-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Weekly Scheduling Grid */
+.schedule-grid {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 6px;
+  min-width: 780px;
+}
+
+.schedule-table th {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+}
+
+.schedule-table td {
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.65);
+  vertical-align: top;
+  min-width: 115px;
+  font-size: 11.5px;
+}
+
+.schedule-machine-cell {
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 165px !important;
+  background: #ffffff !important;
+}
+
+.sched-chip {
+  padding: 6px 8px;
+  border-radius: 9px;
+  margin-bottom: 4px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sched-chip.booked {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.sched-chip.maint {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.sched-chip.conflict {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid rgba(214, 59, 59, 0.35);
+}
+
+.sched-free {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* Analytics Charts Grid */
+.analytics-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Bill breakdown box */
+.bill-summary {
+  background: var(--card-bg-solid);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.bill-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.bill-row.total {
+  border-top: 1px dashed rgba(185, 111, 95, 0.3);
+  padding-top: 8px;
+  margin-top: 4px;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+@media (max-width: 1220px) {
+  .stats-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overview-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-row-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-grid-4,
+  .stats-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
