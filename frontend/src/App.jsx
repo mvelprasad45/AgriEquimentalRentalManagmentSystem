@@ -1,9 +1,13 @@
 import React from 'react';
-import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
-import { Tractor, ShieldCheck, HardHat, ArrowRight } from 'lucide-react';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { useAuth } from './context/AuthContext';
+import ProtectedRoute, { dashboardForRole } from './components/ProtectedRoute';
+import Login from './pages/Auth/Login';
+import Register from './pages/Auth/Register';
 
+// Admin Module
 import AdminDashboard from './pages/Admin/AdminDashboard';
-import Overview from './pages/Admin/sections/Overview';
+import AdminOverview from './pages/Admin/sections/Overview';
 import Bookings from './pages/Admin/sections/Bookings';
 import Equipment from './pages/Admin/sections/Equipment';
 import Scheduling from './pages/Admin/sections/Scheduling';
@@ -15,77 +19,42 @@ import Inventory from './pages/Admin/sections/Inventory';
 import Diesel from './pages/Admin/sections/Diesel';
 import Analytics from './pages/Admin/sections/Analytics';
 
+// Farmer Module
 import FarmerDashboard from './pages/Farmer/FarmerDashboard';
+import FarmerOverview from './pages/Farmer/sections/Overview';
+import FarmerProfile from './pages/Farmer/sections/Profile';
+import LandDetails from './pages/Farmer/sections/LandDetails';
+import BrowseEquipment from './pages/Farmer/sections/BrowseEquipment';
+import BookEquipment from './pages/Farmer/sections/BookEquipment';
+import MyBookings from './pages/Farmer/sections/MyBookings';
+import ToolRentals from './pages/Farmer/sections/ToolRentals';
+import Bills from './pages/Farmer/sections/Bills';
+import PaymentHistory from './pages/Farmer/sections/PaymentHistory';
+
 import OperatorDashboard from './pages/Operator/OperatorDashBoard';
 
-function RoleSelectionHome() {
-  const navigate = useNavigate();
+function PublicRoute({ children }) {
+  const { isAuthenticated, loading, role } = useAuth();
+  if (loading) return <div className="auth-loading" role="status">Loading session…</div>;
+  if (isAuthenticated) return <Navigate to={dashboardForRole(role)} replace />;
+  return children;
+}
 
-  const roles = [
-    {
-      title: 'Farmer',
-      description: 'Browse tractors & tools, request rentals by acre, and track bookings.',
-      path: '/farmer',
-      icon: Tractor,
-    },
-    {
-      title: 'Admin',
-      description: 'Approve bookings, assign fleet & crew, track diesel, maintenance & revenue.',
-      path: '/admin',
-      icon: ShieldCheck,
-    },
-    {
-      title: 'Operator',
-      description: 'View assigned field jobs, log engine hours, diesel & breakdowns.',
-      path: '/operator',
-      icon: HardHat,
-    },
-  ];
-
-  return (
-    <div className="role-home">
-      <div className="role-home-window">
-        <div className="role-home-header">
-          <div className="role-badge-icon">
-            <Tractor size={26} />
-          </div>
-          <h1>AgriRent — Equipment Rental System</h1>
-          <p>Select your portal to continue</p>
-        </div>
-
-        <div className="role-cards-grid">
-          {roles.map(({ title, description, path, icon: Icon }) => (
-            <button
-              key={path}
-              type="button"
-              className="role-card"
-              onClick={() => navigate(path)}
-            >
-              <div className="role-card-icon">
-                <Icon size={24} />
-              </div>
-              <h2>{title}</h2>
-              <p>{description}</p>
-              <span className="role-card-cta">
-                Open {title} <ArrowRight size={15} />
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+function HomeRoute() {
+  const { isAuthenticated, loading, role } = useAuth();
+  if (loading) return <div className="auth-loading" role="status">Loading session…</div>;
+  return <Navigate to={isAuthenticated ? dashboardForRole(role) : '/login'} replace />;
 }
 
 export default function App() {
   return (
     <Routes>
-      {/* Home: Role Selection */}
-      <Route path="/" element={<RoleSelectionHome />} />
+      <Route path="/" element={<HomeRoute />} />
+      <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
+      <Route path="/register" element={<PublicRoute><Register /></PublicRoute>} />
 
-      {/* Admin Module (nested routes) */}
-      <Route path="/admin" element={<AdminDashboard />}>
-        <Route index element={<Overview />} />
+      <Route path="/admin" element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboard /></ProtectedRoute>}>
+        <Route index element={<AdminOverview />} />
         <Route path="bookings" element={<Bookings />} />
         <Route path="equipment" element={<Equipment />} />
         <Route path="scheduling" element={<Scheduling />} />
@@ -98,13 +67,21 @@ export default function App() {
         <Route path="analytics" element={<Analytics />} />
       </Route>
 
-      {/* Farmer Module */}
-      <Route path="/farmer/*" element={<FarmerDashboard />} />
+      <Route path="/farmer" element={<ProtectedRoute allowedRoles={['farmer']}><FarmerDashboard /></ProtectedRoute>}>
+        <Route index element={<Navigate to="overview" replace />} />
+        <Route path="overview" element={<FarmerOverview />} />
+        <Route path="profile" element={<FarmerProfile />} />
+        <Route path="land" element={<LandDetails />} />
+        <Route path="equipment" element={<BrowseEquipment />} />
+        <Route path="book" element={<BookEquipment />} />
+        <Route path="bookings" element={<MyBookings />} />
+        <Route path="tools" element={<ToolRentals />} />
+        <Route path="bills" element={<Bills />} />
+        <Route path="payments" element={<PaymentHistory />} />
+      </Route>
 
-      {/* Operator Module */}
-      <Route path="/operator/*" element={<OperatorDashboard />} />
+      <Route path="/operator/*" element={<ProtectedRoute allowedRoles={['operator']}><OperatorDashboard /></ProtectedRoute>} />
 
-      {/* Fallback */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

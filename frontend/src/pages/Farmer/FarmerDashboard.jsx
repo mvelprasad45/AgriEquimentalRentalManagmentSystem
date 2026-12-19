@@ -1,29 +1,43 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { Tractor, ArrowLeft } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
+import Sidebar from './components/Sidebar';
+import Topbar from './components/Topbar';
+import { getProfile, updateProfile } from '../../services/farmerApi';
+import { translations } from '../../i18n/translations';
+import './FarmerDashboard.css';
 
-function FarmerDashboard() {
+export default function FarmerDashboard() {
+  const [language, setLanguage] = useState('en');
+  const [profile, setProfile] = useState({ name: 'Ravi Patil', language: 'en' });
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  const routeTitle = location.pathname.split('/')[2] || 'overview';
+  const t = (key) => translations[language]?.[key] || translations.en[key] || key;
+
+  useEffect(() => {
+    getProfile().then((profileData) => {
+      setProfile(profileData);
+      setLanguage(profileData.language || 'en');
+    });
+  }, []);
+
+  const changeLanguage = async (value) => {
+    setLanguage(value);
+    const updatedProfile = await updateProfile({ language: value });
+    setProfile(updatedProfile);
+  };
+
   return (
-    <div className="role-home">
-      <div className="role-home-window">
-        <div className="role-home-header">
-          <div className="role-badge-icon">
-            <Tractor size={24} />
+    <main className="app-backdrop">
+      <div className="dashboard-window">
+        <Sidebar t={t} mobileOpen={mobileOpen} onNavigate={() => setMobileOpen(false)} />
+        <section className="dashboard-main">
+          <Topbar language={language} setLanguage={changeLanguage} t={t} title={routeTitle} farmerName={profile.name} onMenu={() => setMobileOpen(true)} />
+          <div className="content-area">
+            <Outlet context={{ language, setLanguage: changeLanguage, setProfile, t }} />
           </div>
-          <h1>Farmer Portal</h1>
-          <p>
-            Farmer dashboard module is ready to be connected. Book tractors, harvesters,
-            and small tools for your farm in acres.
-          </p>
-        </div>
-        <div style={{ display: 'flex', justifyContent: 'center', marginTop: 20 }}>
-          <Link to="/" className="btn btn-primary">
-            <ArrowLeft size={16} /> Back to Role Selection
-          </Link>
-        </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }
-
-export default FarmerDashboard;
